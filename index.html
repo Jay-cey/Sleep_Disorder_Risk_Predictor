@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Disorder Risk Predictor</title>
+    <meta
+      name="description"
+      content="AI-powered sleep disorder risk assessment using machine learning"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+      <header>
+        <div class="logo">
+          <div class="logo-icon">🌙</div>
+          <h1>Sleep <span>Disorder</span> Risk</h1>
+        </div>
+        <p class="subtitle">
+          AI-powered prediction using a Random Forest model trained on 100K
+          health records. Fill in your details below to get an instant risk
+          assessment.
+        </p>
+      </header>
+
+      <form id="sleepForm" autocomplete="off">
+        <!-- Demographics -->
+        <div class="card">
+          <div class="card-title">Demographics</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Age</label
+              ><input
+                type="number"
+                id="age"
+                min="18"
+                max="69"
+                value="30"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="gender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Occupation</label>
+              <select id="occupation">
+                <option>Software Engineer</option>
+                <option>Doctor</option>
+                <option>Nurse</option>
+                <option>Teacher</option>
+                <option>Student</option>
+                <option>Lawyer</option>
+                <option>Manager</option>
+                <option>Sales</option>
+                <option>Driver</option>
+                <option>Freelancer</option>
+                <option>Homemaker</option>
+                <option>Retired</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select id="country">
+                <option>UK</option>
+                <option>USA</option>
+                <option>Canada</option>
+                <option>India</option>
+                <option>Germany</option>
+                <option>France</option>
+                <option>Australia</option>
+                <option>Brazil</option>
+                <option>Japan</option>
+                <option>South Korea</option>
+                <option>Spain</option>
+                <option>Italy</option>
+                <option>Mexico</option>
+                <option>Netherlands</option>
+                <option>Sweden</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>BMI</label
+              ><input
+                type="number"
+                id="bmi"
+                min="16"
+                max="45"
+                step="0.1"
+                value="24.5"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Chronotype</label>
+              <select id="chronotype">
+                <option>Morning</option>
+                <option>Evening</option>
+                <option>Neutral</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep Metrics -->
+        <div class="card">
+          <div class="card-title">Sleep Metrics</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Sleep Duration (hrs)</label
+              ><input
+                type="number"
+                id="sleep_duration_hrs"
+                min="3"
+                max="10.5"
+                step="0.1"
+                value="7.0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Sleep Quality (1-10)</label
+              ><input
+                type="number"
+                id="sleep_quality_score"
+                min="1"
+                max="10"
+                step="0.1"
+                value="5.0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>REM %</label
+              ><input
+                type="number"
+                id="rem_percentage"
+                min="10"
+                max="30"
+                step="0.1"
+                value="20.0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Deep Sleep %</label
+              ><input
+                type="number"
+                id="deep_sleep_percentage"
+                min="5"
+                max="30"
+                step="0.1"
+                value="20.0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Sleep Latency (mins)</label
+              ><input
+                type="number"
+                id="sleep_latency_mins"
+                min="1"
+                max="58"
+                step="1"
+                value="15"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Wake Episodes / Night</label
+              ><input
+                type="number"
+                id="wake_episodes_per_night"
+                min="0"
+                max="8"
+                value="2"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Weekend Sleep Diff (hrs)</label
+              ><input
+                type="number"
+                id="weekend_sleep_diff_hrs"
+                min="-1"
+                max="3"
+                step="0.1"
+                value="1.0"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifestyle -->
+        <div class="card">
+          <div class="card-title">Lifestyle Factors</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Caffeine Before Bed (mg)</label
+              ><input
+                type="number"
+                id="caffeine_mg_before_bed"
+                min="0"
+                max="400"
+                step="1"
+                value="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Alcohol Before Bed (units)</label
+              ><input
+                type="number"
+                id="alcohol_units_before_bed"
+                min="0"
+                max="6"
+                step="0.1"
+                value="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Screen Time Before Bed (mins)</label
+              ><input
+                type="number"
+                id="screen_time_before_bed_mins"
+                min="2"
+                max="180"
+                step="1"
+                value="60"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Steps Today</label
+              ><input
+                type="number"
+                id="steps_that_day"
+                min="500"
+                max="20000"
+                step="100"
+                value="7000"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Nap Duration (mins)</label
+              ><input
+                type="number"
+                id="nap_duration_mins"
+                min="0"
+                max="116"
+                step="1"
+                value="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Stress Score (1-10)</label
+              ><input
+                type="number"
+                id="stress_score"
+                min="1"
+                max="10"
+                step="0.1"
+                value="5.0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Work Hours Today</label
+              ><input
+                type="number"
+                id="work_hours_that_day"
+                min="0"
+                max="18"
+                step="0.5"
+                value="8"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Resting Heart Rate (bpm)</label
+              ><input
+                type="number"
+                id="heart_rate_resting_bpm"
+                min="45"
+                max="99"
+                value="68"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Room Temp (°C)</label
+              ><input
+                type="number"
+                id="room_temperature_celsius"
+                min="15"
+                max="28"
+                step="0.5"
+                value="20"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Mental Health</label>
+              <select id="mental_health_condition">
+                <option>Healthy</option>
+                <option>Anxiety</option>
+                <option>Depression</option>
+                <option>Both</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Season</label>
+              <select id="season">
+                <option>Spring</option>
+                <option>Summer</option>
+                <option>Autumn</option>
+                <option>Winter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Day Type</label>
+              <select id="day_type">
+                <option>Weekday</option>
+                <option>Weekend</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 16px">
+            <div class="toggle-row">
+              <label class="toggle-item"
+                ><input type="checkbox" id="sleep_aid_used" /><span
+                  class="toggle-track"
+                ></span
+                ><span class="toggle-label">Sleep Aid Used</span></label
+              >
+              <label class="toggle-item"
+                ><input type="checkbox" id="shift_work" /><span
+                  class="toggle-track"
+                ></span
+                ><span class="toggle-label">Shift Work</span></label
+              >
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-predict" id="submitBtn">
+          Predict Sleep Disorder Risk
+        </button>
+        <div class="error-msg" id="errorMsg"></div>
+      </form>
+
+      <!-- Result -->
+      <div class="card result-card" id="resultCard">
+        <div class="result-label">Predicted Risk Level</div>
+        <div class="result-badge" id="resultBadge">
+          <span class="dot"></span><span id="resultText"></span>
+        </div>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+
+      <footer>
+        Built with scikit-learn &amp; FastAPI &bull;
+        <a href="/docs" target="_blank">API Docs ↗</a>
+      </footer>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
